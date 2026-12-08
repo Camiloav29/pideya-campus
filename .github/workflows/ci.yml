@@ -1,7 +1,9 @@
 name: CI
-on: { push: { branches: [main] }, pull_request: {} }
+on: { push: { branches: [main] }, pull_request: {}, workflow_dispatch: {} }
+
 jobs:
   pruebas:
+    name: pruebas (Python ${{ matrix.python }})
     runs-on: ubuntu-latest
     strategy: { matrix: { python: ["3.12", "3.13"] } }
     steps:
@@ -9,4 +11,40 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "${{ matrix.python }}", cache: pip }
       - run: pip install -r requirements.txt
-      - run: pytest -q --cov=pideya --cov-fail-under=80
+      - name: Pytest con umbral de cobertura
+        run: pytest -q --cov=pideya --cov-report=term-missing --cov-report=json --cov-fail-under=80
+      - uses: actions/upload-artifact@v4
+        with: { name: "cobertura-py${{ matrix.python }}", path: coverage.json }
+
+  calidad:
+    name: quality gate y SBOM
+    needs: pruebas
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.13", cache: pip }
+      - run: pip install -r requirements-calidad.txt
+      - name: Cobertura
+        run: pytest -q --cov=pideya --cov-report=json
+      - name: Mutation testing (mutmut) sobre pideya/propinas.py
+        run: |
+          mutmut run || true
+          mutmut results --all true | tee mutmut_results.txt
+      - name: Complejidad (radon)
+        run: radon cc -s -j pideya/propinas.py | tee radon.json
+      - name: Quality gate
+        run: python scripts/quality_gate.py coverage.json mutmut_results.txt radon.json
+      - name: SBOM CycloneDX de las dependencias de pruebas
+        run: |
+          python -m venv /tmp/sbom-env
+          /tmp/sbom-env/bin/pip install -q -r requirements.txt
+          cyclonedx-py environment /tmp/sbom-env/bin/python --output-format JSON --output-file sbom.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: evidencias-calidad
+          path: |
+            sbom.json
+            coverage.json
+            mutmut_results.txt
+            radon.json

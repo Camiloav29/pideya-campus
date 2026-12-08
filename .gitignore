@@ -6,3 +6,6 @@ __pycache__/
 htmlcov/
 mutants/
 .mutmut-cache
+coverage.json
+mutmut_results.txt
+radon.json

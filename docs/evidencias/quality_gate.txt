@@ -1,0 +1,6 @@
+Quality gate · pideya/propinas.py
+Métrica                       Medido                      Umbral    Resultado
+Cobertura de líneas           100.00 %                    >= 80 %   OK
+Mutation score                22/(22-0) = 100.00 %        >= 70 %   OK
+Complejidad ciclomática máx.  3                           <= 5      OK
+Gate: APROBADO

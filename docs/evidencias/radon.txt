@@ -1,0 +1,23 @@
+pideya/descuentos.py
+    F 15:0 aplicar_descuento - A (4)
+    C 4:0 CodigoInvalido - A (1)
+pideya/carrito.py
+    F 10:0 subtotal - A (2)
+    F 18:0 calcular_total - A (2)
+    F 14:0 total_con_descuento - A (1)
+    F 27:0 calcular_total_con_propina - A (1)
+pideya/tiempo.py
+    F 8:0 estimar_minutos - A (3)
+pideya/propinas.py
+    F 13:0 _validar_porcentaje - A (3)
+    F 19:0 _redondear_hacia_arriba - A (1)
+    F 24:0 calcular_propina - A (1)
+    C 9:0 PropinaInvalida - A (1)
+pideya/pedido.py
+    C 15:0 Pedido - A (3)
+    M 19:4 Pedido.cambiar_a - A (2)
+    C 11:0 TransicionInvalida - A (1)
+    M 16:4 Pedido.__init__ - A (1)
+
+15 blocks (classes, functions, methods) analyzed.
+Average complexity: A (1.8)
