@@ -20,3 +20,9 @@ def test_calcular_propina(subtotal, porcentaje, esperado):
 def test_hu03_porcentaje_no_permitido_se_rechaza(porcentaje):
     with pytest.raises(PropinaInvalida):
         calcular_propina(20000, porcentaje)
+
+
+def test_hu04_total_incluye_descuento_perfil_y_propina():
+    from pideya.carrito import calcular_total_con_propina
+    items = [("Almuerzo", 20000, 1)]
+    assert calcular_total_con_propina(items, "UNI10", "docente", 10) == 19460
