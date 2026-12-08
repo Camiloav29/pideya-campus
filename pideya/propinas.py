@@ -2,10 +2,18 @@
 
 BASE_PORCENTAJE = 100
 MULTIPLO_REDONDEO = 100
+PORCENTAJE_MINIMO = 0
+PORCENTAJE_MAXIMO = 20
 
 
 class PropinaInvalida(ValueError):
-    pass
+    """El porcentaje de propina no está permitido por la regla de negocio."""
+
+
+def _validar_porcentaje(porcentaje: int) -> None:
+    es_entero = type(porcentaje) is int  # excluye float y bool
+    if not es_entero or not PORCENTAJE_MINIMO <= porcentaje <= PORCENTAJE_MAXIMO:
+        raise PropinaInvalida(porcentaje)
 
 
 def _redondear_hacia_arriba(numerador: int, denominador: int, multiplo: int) -> int:
@@ -16,8 +24,8 @@ def _redondear_hacia_arriba(numerador: int, denominador: int, multiplo: int) -> 
 def calcular_propina(subtotal: int, porcentaje: int) -> int:
     """Devuelve la propina en pesos enteros sobre el subtotal de los platos.
 
-    La propina se redondea hacia arriba al múltiplo de 100 pesos.
+    El porcentaje es un entero entre 0 y 20; la propina se redondea
+    hacia arriba al múltiplo de 100 pesos.
     """
-    if type(porcentaje) is not int or porcentaje < 0 or porcentaje > 20:
-        raise PropinaInvalida(porcentaje)
+    _validar_porcentaje(porcentaje)
     return _redondear_hacia_arriba(subtotal * porcentaje, BASE_PORCENTAJE, MULTIPLO_REDONDEO)

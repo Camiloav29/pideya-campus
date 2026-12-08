@@ -1,6 +1,6 @@
 import pytest
 
-from pideya.propinas import calcular_propina
+from pideya.propinas import PropinaInvalida, calcular_propina
 
 
 @pytest.mark.parametrize("subtotal, porcentaje, esperado", [
@@ -18,5 +18,5 @@ def test_calcular_propina(subtotal, porcentaje, esperado):
 
 @pytest.mark.parametrize("porcentaje", [21, -5, 10.5])
 def test_hu03_porcentaje_no_permitido_se_rechaza(porcentaje):
-    with pytest.raises(ValueError):
+    with pytest.raises(PropinaInvalida):
         calcular_propina(20000, porcentaje)
