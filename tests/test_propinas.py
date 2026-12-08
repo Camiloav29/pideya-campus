@@ -6,6 +6,11 @@ from pideya.propinas import calcular_propina
 @pytest.mark.parametrize("subtotal, porcentaje, esperado", [
     (20000, 10, 2000),  # HU-01 feliz
     (12345, 10, 1300),  # HU-02 límite: 1234,5 se redondea hacia arriba
+    (20000, 0, 0),      # HU-02 frontera inferior del rango
+    (20000, 20, 4000),  # HU-02 frontera superior del rango
+    (15000, 10, 1500),  # HU-02 múltiplo exacto: no sube a 1600
+    (0, 10, 0),         # HU-02 subtotal vacío
+    (101, 1, 100),      # HU-02 1,01 pesos sube a 100
 ])
 def test_calcular_propina(subtotal, porcentaje, esperado):
     assert calcular_propina(subtotal, porcentaje) == esperado
