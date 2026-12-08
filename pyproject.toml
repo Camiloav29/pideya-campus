@@ -1,0 +1,6 @@
+[tool.mutmut]
+source_paths = ["pideya/"]
+only_mutate = ["pideya/propinas.py"]
+pytest_add_cli_args_test_selection = ["tests/"]
+also_copy = ["pytest.ini", "tests/"]
+debug = false

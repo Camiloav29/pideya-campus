@@ -1,0 +1,33 @@
+# mutmut 3.10.0 sobre pideya/propinas.py — antes de revisar sobrevivientes
+    pideya.propinas.x__validar_porcentaje__mutmut_1: killed
+    pideya.propinas.x__validar_porcentaje__mutmut_2: killed
+    pideya.propinas.x__validar_porcentaje__mutmut_3: killed
+    pideya.propinas.x__validar_porcentaje__mutmut_4: killed
+    pideya.propinas.x__validar_porcentaje__mutmut_5: killed
+    pideya.propinas.x__validar_porcentaje__mutmut_6: killed
+    pideya.propinas.x__validar_porcentaje__mutmut_7: killed
+    pideya.propinas.x__validar_porcentaje__mutmut_8: killed
+    pideya.propinas.x__validar_porcentaje__mutmut_9: survived
+    pideya.propinas.x__redondear_hacia_arriba__mutmut_1: killed
+    pideya.propinas.x__redondear_hacia_arriba__mutmut_2: killed
+    pideya.propinas.x__redondear_hacia_arriba__mutmut_3: killed
+    pideya.propinas.x__redondear_hacia_arriba__mutmut_4: killed
+    pideya.propinas.x__redondear_hacia_arriba__mutmut_5: killed
+    pideya.propinas.x_calcular_propina__mutmut_1: killed
+    pideya.propinas.x_calcular_propina__mutmut_2: killed
+    pideya.propinas.x_calcular_propina__mutmut_3: killed
+    pideya.propinas.x_calcular_propina__mutmut_4: killed
+    pideya.propinas.x_calcular_propina__mutmut_5: killed
+    pideya.propinas.x_calcular_propina__mutmut_6: killed
+    pideya.propinas.x_calcular_propina__mutmut_7: killed
+    pideya.propinas.x_calcular_propina__mutmut_8: killed
+
+# pideya.propinas.x__validar_porcentaje__mutmut_9: survived
+--- pideya/propinas.py
++++ pideya/propinas.py
+@@ -1,4 +1,4 @@
+ def _validar_porcentaje(porcentaje: int) -> None:
+     es_entero = type(porcentaje) is int  # excluye float y bool
+     if not es_entero or not PORCENTAJE_MINIMO <= porcentaje <= PORCENTAJE_MAXIMO:
+-        raise PropinaInvalida(porcentaje)
++        raise PropinaInvalida(None)
