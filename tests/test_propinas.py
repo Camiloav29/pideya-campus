@@ -26,3 +26,12 @@ def test_hu03_porcentaje_no_permitido_se_rechaza(porcentaje):
 def test_hu04_total_incluye_descuento_perfil_y_propina():
     items = [("Almuerzo", 20000, 1)]
     assert calcular_total_con_propina(items, "UNI10", "docente", 10) == 19460
+
+
+def test_hu04_propina_por_defecto_no_cambia_el_total():
+    assert calcular_total_con_propina([("Café", 5000, 1)]) == 7000
+
+
+def test_hu04_porcentaje_invalido_no_produce_total():
+    with pytest.raises(PropinaInvalida):
+        calcular_total_con_propina([("Almuerzo", 20000, 1)], porcentaje=25)
