@@ -1,0 +1,19 @@
+.F                                                                       [100%]
+=================================== FAILURES ===================================
+_____________________ test_calcular_propina[12345-10-1300] _____________________
+
+subtotal = 12345, porcentaje = 10, esperado = 1300
+
+    @pytest.mark.parametrize("subtotal, porcentaje, esperado", [
+        (20000, 10, 2000),  # HU-01 feliz
+        (12345, 10, 1300),  # HU-02 límite: 1234,5 se redondea hacia arriba
+    ])
+    def test_calcular_propina(subtotal, porcentaje, esperado):
+>       assert calcular_propina(subtotal, porcentaje) == esperado
+E       assert 1234 == 1300
+E        +  where 1234 = calcular_propina(12345, 10)
+
+tests/test_propinas.py:11: AssertionError
+=========================== short test summary info ============================
+FAILED tests/test_propinas.py::test_calcular_propina[12345-10-1300] - assert ...
+1 failed, 1 passed in 0.01s
