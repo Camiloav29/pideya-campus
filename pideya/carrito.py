@@ -21,3 +21,8 @@ def calcular_total(items, codigo="", tipo=None):
     if total < UMBRAL_SIN_RECARGO:
         total += RECARGO_PEDIDO_PEQUENO
     return round(total)
+
+
+def calcular_total_con_propina(items, codigo="", tipo=None, porcentaje=0):
+    from pideya.propinas import calcular_propina
+    return calcular_total(items, codigo, tipo) + calcular_propina(subtotal(items), porcentaje)
