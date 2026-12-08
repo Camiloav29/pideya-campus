@@ -1,8 +1,17 @@
 """Propina voluntaria por porcentaje (tema libre del Parcial 3)."""
 
 BASE_PORCENTAJE = 100
+MULTIPLO_REDONDEO = 100
+
+
+def _redondear_hacia_arriba(numerador: int, denominador: int, multiplo: int) -> int:
+    """Techo de numerador / denominador al múltiplo indicado, solo con enteros."""
+    return -(-numerador // (denominador * multiplo)) * multiplo
 
 
 def calcular_propina(subtotal: int, porcentaje: int) -> int:
-    """Devuelve la propina en pesos enteros sobre el subtotal de los platos."""
-    return -(-subtotal * porcentaje // 10000) * 100
+    """Devuelve la propina en pesos enteros sobre el subtotal de los platos.
+
+    La propina se redondea hacia arriba al múltiplo de 100 pesos.
+    """
+    return _redondear_hacia_arriba(subtotal * porcentaje, BASE_PORCENTAJE, MULTIPLO_REDONDEO)
