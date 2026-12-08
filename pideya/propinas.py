@@ -5,4 +5,4 @@ BASE_PORCENTAJE = 100
 
 def calcular_propina(subtotal: int, porcentaje: int) -> int:
     """Devuelve la propina en pesos enteros sobre el subtotal de los platos."""
-    return subtotal * porcentaje // BASE_PORCENTAJE
+    return -(-subtotal * porcentaje // 10000) * 100
