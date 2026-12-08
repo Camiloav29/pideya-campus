@@ -1,0 +1,40 @@
+.......FFF                                                               [100%]
+=================================== FAILURES ===================================
+_______________ test_hu03_porcentaje_no_permitido_se_rechaza[21] _______________
+
+porcentaje = 21
+
+    @pytest.mark.parametrize("porcentaje", [21, -5, 10.5])
+    def test_hu03_porcentaje_no_permitido_se_rechaza(porcentaje):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_propinas.py:21: Failed
+_______________ test_hu03_porcentaje_no_permitido_se_rechaza[-5] _______________
+
+porcentaje = -5
+
+    @pytest.mark.parametrize("porcentaje", [21, -5, 10.5])
+    def test_hu03_porcentaje_no_permitido_se_rechaza(porcentaje):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_propinas.py:21: Failed
+______________ test_hu03_porcentaje_no_permitido_se_rechaza[10.5] ______________
+
+porcentaje = 10.5
+
+    @pytest.mark.parametrize("porcentaje", [21, -5, 10.5])
+    def test_hu03_porcentaje_no_permitido_se_rechaza(porcentaje):
+>       with pytest.raises(ValueError):
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+E       Failed: DID NOT RAISE ValueError
+
+tests/test_propinas.py:21: Failed
+=========================== short test summary info ============================
+FAILED tests/test_propinas.py::test_hu03_porcentaje_no_permitido_se_rechaza[21]
+FAILED tests/test_propinas.py::test_hu03_porcentaje_no_permitido_se_rechaza[-5]
+FAILED tests/test_propinas.py::test_hu03_porcentaje_no_permitido_se_rechaza[10.5]
+3 failed, 7 passed in 0.02s
